@@ -424,8 +424,8 @@ The SDK is strictly modularized into 5 components to enforce separation of conce
 
 In **v2.2.2**, critical signal processing algorithms and licensing verification are encapsulated within a compiled **Native C++ Engine**. This provides defense-in-depth protection for commercial enterprise integrations:
 
-*   **Runtime Integrity Checks**: The native engine inspects `/proc/self/maps` at runtime to detect dynamic hooking frameworks (such as Frida or Xposed) and memory tampering.
-*   **Time-Travel & GPS Spoofing Defense**: Implements high-water mark timestamp validation to reject manipulated, replayed, or reversed GPS fix packets.
+*   **Fail-Closed Native Engine**: Core speed calculation and entitlement checks run inside compiled native code, failing closed if the native library is unavailable.
+*   **GPS Timing & Replay Protection**: Uses monotonic system timing checks to guard against clock manipulation and out-of-order GPS fixes without disrupting normal driving.
 *   **Minimal Binary Footprint**: Fully stripped to less than 300KB per ABI, preserving the SDK's lightweight footprint with zero impact on host application APK size.
 
 ---
